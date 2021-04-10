@@ -7,6 +7,7 @@ While the initial MVP for WebAssembly's API was completed in 2017, the new featu
 Refer to the [WASM Roadmap](https://webassembly.org/roadmap/) for the updated feature support.
 
 ## Implementation Details
+
 ### Flags
 The following compilation flags are currently included:
 ```rs
@@ -16,3 +17,6 @@ Options {
     wasm_tail_call
 }
 ```
+
+### Async
+Feature detection is async by default, and best to be called using `await`.
