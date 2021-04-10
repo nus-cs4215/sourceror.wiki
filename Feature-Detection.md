@@ -18,5 +18,17 @@ Options {
 }
 ```
 
+### Shimming
+The `wasm-feature-detect` library attempts to detect `worker_threads`, which is a Node.JS module. In order to run it in a browser environment such as `cadet-frontend`, we will have to shim a no-op using `module-replace-webpack-plugin`:
+```js
+webpackConfig.plugins.push(
+     new ModuleReplaceWebpackPlugin({
+       modules: [{
+         test: /^worker_threads$/,
+         replace: './shims/Worker.js'
+       }]
+     })
+```
+
 ### Async
 Feature detection is async by default, and best to be called using `await`.
