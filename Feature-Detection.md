@@ -1,5 +1,5 @@
 # Feature Detection 
 
-While the initial MVP for WebAssembly's API was completed in 2017, the new features being proposed have to undergo WASM's [Standardization Process](https://github.com/WebAssembly/meetings/blob/master/process/phases.md). The proposals will have to go through several stages which takes time. While some features we intend to use are not yet supported by browsers, it would be good to develop these features ahead of time (perhaps using experimental flags in the Node.js cli), while keeping these features disabled in the browser. Feature detection is accomplished using the `wasm-feature-detect` `npm` library.
+While the initial MVP for WebAssembly's API was completed in 2017, the new features being proposed have to undergo WASM's [Standardization Process](https://github.com/WebAssembly/meetings/blob/master/process/phases.md). The proposals will have to go through several stages which takes time. While some features we intend to use are not yet supported by browsers, it would be good to develop these features ahead of time (perhaps using experimental flags in the Node.js cli), while keeping these features disabled in the browser. Feature detection is accomplished using the `wasm-feature-detect` `npm` library, and can be passed as a compilation flag to sourceror.
 
 Picture of supported browsers
