@@ -5,3 +5,14 @@ While the initial MVP for WebAssembly's API was completed in 2017, the new featu
 ![Feature Detection](https://github.com/nus-cs4215/sourceror/blob/master/wiki_files/feature_detect_table.png)
 
 Refer to the [WASM Roadmap](https://webassembly.org/roadmap/) for the updated feature support.
+
+## Implementation Details
+### Flags
+The following compilation flags are currently included:
+```rs
+Options {
+    wasm_multi_value,
+    wasm_bulk_memory,
+    wasm_tail_call
+}
+```
