@@ -28,6 +28,7 @@ webpackConfig.plugins.push(
          replace: './shims/Worker.js'
        }]
      })
+)
 ```
 
 ### Async
