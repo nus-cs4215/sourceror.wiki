@@ -1,0 +1,2 @@
+# Arrays
+Arrays follow the spec of Source 3. Arrays here are higher order types that are able to contain a mix of all other types in source (including arrays, which means we have support for nested arrays). Arrays are also heap allocated at runtime, meaning that we are not able to statically allocate heap memory during compilation and we also need to handle the garbage collection for arrays. 
