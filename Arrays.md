@@ -9,7 +9,16 @@ Arrays follow the spec of Source 3. Arrays in sourceror have the following prope
 The following techniques were used for support and optimization
 
 ### Boxing
-As Source arrays are poly-typed in the sense that a single array is able to hold multiple variable types. In order to support this feature, arrays are treated like the equivalent Typescript `Array<Any>`. 
+As Source arrays are heterogeneously-typed in the sense that a single array is able to hold multiple variable types. In order to support this feature, arrays are treated like the equivalent Typescript `Array<Any>`. 
+
+TODO: image of memory allocation
+
+Each entry is prefixed with an `i32` tag which contains its type ID. This allows raw bytes in the linear memory to be interpreted as the correct type by `sourceror-driver`.
+
+Theoretically, a homogeneously-typed `Array<T>` in Typed-Source would be more space efficient, as such an array would only contain a single type of element. We would be able to remove the `i32` tag for each element and have a single tag for the entire array.
+
+### Variable Widening
+All elements are optionally widened to `i64` for easier implementation. `boolean`, `string` pointers and `array` pointers are originally represented as `i32` but are widened to `i64` when being written to arrays. `number` and `function` are left as is (hence _optional_ widening). This trade off was made to make it easier for `sourceror-driver` to deal with uniformly sized variables when reading from the linear memory.
 
 ### String Pool
 
