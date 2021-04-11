@@ -22,3 +22,6 @@ All elements are optionally widened to `i64` for easier implementation. `boolean
 
 ### String Pool
 
+### Nested Arrays
+
+### Appending Elements
