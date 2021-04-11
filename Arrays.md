@@ -9,6 +9,7 @@ Arrays follow the spec of Source 3. Arrays in sourceror have the following prope
 The following techniques were used for support and optimization
 
 ### Boxing
+As Source arrays are poly-typed in the sense that a single array is able to hold multiple variable types. In order to support this feature, arrays are treated like the equivalent Typescript `Array<Any>`. 
 
 ### String Pool
 
