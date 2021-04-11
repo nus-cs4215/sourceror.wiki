@@ -28,5 +28,7 @@ TODO: picture of strings
 This optimisation is possible because Source `string`s are immutable; operations such as concatenation create new copies of strings in memory, rather than modifying the existing string.
 
 ### Nested Arrays
+Nested arrays are supported as `i32` pointers in the parent array. They can be read recursively from `sourceror-driver`.
 
-### Appending Elements
+### Appending Elements (WIP)
+When appending elements, there might be a need to call something like `reallocate()` if the number of elements exceed the allocated space for the array. 
