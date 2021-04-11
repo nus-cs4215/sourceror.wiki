@@ -21,6 +21,11 @@ Theoretically, a homogeneously-typed `Array<T>` in Typed-Source would be more sp
 All elements are optionally widened to `i64` for easier implementation. `boolean`, `string` pointers and `array` pointers are originally represented as `i32` but are widened to `i64` when being written to arrays. `number` and `function` are left as is (hence _optional_ widening). This trade off was made to make it easier for `sourceror-driver` to deal with uniformly sized variables when reading from the linear memory.
 
 ### String Pool
+The string pool is also used as another optimisation. String entries in arrays are de-duplicated and placed in a common string pool. Pointers are used to represent occurrences of strings; if an array has multiple similar string entries (`["abc", "abc", "abc"]`), it will be encoded to hold the same addresses. Scanning is done in `lib-frontend` for occurrences of strings. 
+
+TODO: picture of strings
+
+This optimisation is possible because Source `string`s are immutable; operations such as concatenation create new copies of strings in memory, rather than modifying the existing string.
 
 ### Nested Arrays
 
