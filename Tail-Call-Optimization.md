@@ -23,27 +23,29 @@ pub struct Func {
     pub expr: Expr, // body of the function, must either return Void or return the correct result type
     pub tail_call: bool, // whether the fn is tail-callable or not
     pub signature_filter: Vec<(Box<[VarType]>, VarType, FuncIdx)>, // list of possibly acceptable signatures (param_types, return_type, constrained_func).
-                                                                   // If a signature is not in this list, then it will be guaranteed to error;
-                                                                   // but converse need not be true.  All entries must be a subtype of `params`.
-                                                                   // `constrained_func` (funcidx) is a version of this function that has the specified param_types and return_type of this entry.
-                                                                   // (i.e. if the caller can guarantee to have the correct types,
-                                                                   // then it can emit code to call the constrained_func instead of the current one)
-                                                                   // this list should not contain the entry where all the param types and return type are identical to the current one
-                                                                   // (because there is no use for a self-reference)
+// If a signature is not in this list, then it will be guaranteed to error;
+// but converse need not be true.  All entries must be a subtype of `params`.
+// `constrained_func` (funcidx) is a version of this function that has the specified param_types and return_type of this entry.
+// (i.e. if the caller can guarantee to have the correct types,
+// then it can emit code to call the constrained_func instead of the current one)
+// this list should not contain the entry where all the param types and return type are identical to the current one
+// (because there is no use for a self-reference)                                                                  
 }
 
 Appl {
-        func: Box<Expr>,
-        args: Box<[Expr]>,
-        location: SourceLocation, // will be displayed in the error message if the signature mismatches
-        tail_call: bool,
-    }, // function application (operators are functions too).  Closure parameter is implicitly prepended to the argument list.  Called using Source indirect calling convention (closure, length, and callerid as i32 params; others are Any and on unprotected stack). Static type of func must be func.
+    func: Box<Expr>,
+    args: Box<[Expr]>,
+    location: SourceLocation, // will be displayed in the error message if the signature mismatches
+    tail_call: bool,
+// function application (operators are functions too).  Closure parameter is implicitly prepended to the argument list.  
+// Called using Source indirect calling convention (closure, length, and callerid as i32 params; others are Any and on unprotected stack). //Static type of func must be func.
+}, 
 
-    DirectAppl {
-        funcidx: FuncIdx,
-        args: Box<[Expr]>,
-        tail_call: bool,
-    }, // direct function application (operators are functions too).  No closure will be prepended.
+DirectAppl {
+    funcidx: FuncIdx,
+    args: Box<[Expr]>,
+    tail_call: bool,
+}, // direct function application (operators are functions too).  No closure will be prepended.
 ```
 
 Proper tail calls should not only be performed in usual return statements but in conditionals, calls, and with various operators. Backend-wasm is where most of the logic resides in, specifically with regards to encoding function bodies – which will be explained below.   
@@ -66,16 +68,16 @@ By default, the backend is run with all wasm options set to `false`.
 
 This should be overwritten by our wasm feature detection library if it detects that the browser environment supports any of the 3 listed options. If you would like to test it with the wasm experimental return instead, pass in the following options: 
 ```
-            backend_wasm::Options {
-                wasm_bulk_memory: false,
-                wasm_multi_value: false,
-                wasm_tail_call: true,
-            },
+backend_wasm::Options {
+      wasm_bulk_memory: false,
+      wasm_multi_value: false,
+      wasm_tail_call: true,
+},
 ```
 
 Tests on tail calls have been done, but there might be bugs as not all test cases have been covered. We’ve constructed some tests based on programs whose recursion depth should normally cause a stack overflow, and transformed them into tail calls to confirm the results. You can either test this out with our ava test suite, or as a user on cadet-frontend. 
 
-[PTC-Cadet](https://github.com/nus-cs4215/sourceror/blob/master/wiki_files/ptc-source.png)
+![PTC-Cadet](https://github.com/nus-cs4215/sourceror/blob/master/wiki_files/ptc-source.png)
 
 In terms of performance, it seems to be consistent with current implementations of our Source-to-WASM compiler. The above function returns in over 8s with Source3, but in 612ms with Source3 WebAssembly - a ~15x improvement! 
 
