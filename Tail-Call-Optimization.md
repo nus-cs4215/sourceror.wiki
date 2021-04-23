@@ -1,6 +1,6 @@
 # Tail Call Optimization
 
-### Why Proper Tail Calls (PTC)
+### Why Proper Tail Calls 
 
 First, PTC reduces stack space. We can do this by reusing the stack space of the earlier frame instead of pushing another frame onto the call stack. This removes the problem of a stack overflow with deep recursive calls. 
 
