@@ -2,12 +2,12 @@
 
 Our system testing framework allows developers to develop on sourceror with confidence. It is built on avajs. 
 
-To start, run\
+To start, run
 ```
 yarn test
 ``` 
 
-To run just the tests that are affected based on files that were changed\
+To run just the tests that are affected based on files that were changed
 ```
 yarn test-watch
 ```
