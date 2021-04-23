@@ -3,10 +3,14 @@
 Our system testing framework allows developers to develop on sourceror with confidence. It is built on avajs. 
 
 To start, run\
-`yarn test` 
+```
+yarn test
+``` 
 
 To run just the tests that are affected based on files that were changed\
-`yarn test-watch`
+```
+yarn test-watch
+```
 
 ### Why ava
 The first iteration of the testing framework was built on jest. However there were some issues faced with this implementation - including bugs and missing features in experimental support features. Ava aims to solve some the issues faced with jest in these discussions. Compared to other frameworks like mocha, ava is also highly opinionated, and runs tests concurrently. It's a pretty neat tool that we'd like to introduce to sourceror. 
