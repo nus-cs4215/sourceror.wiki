@@ -22,12 +22,12 @@ The next time the variable is encountered in an expression statement, we validat
 
 ```
 try_coalesce_id_target(var_ctx, &*assign_expr.left, depth, start_idx, filename);
-        if const_vars.contains(es_id.name.as_str()) {
-            return Err(CompileMessage::new_error(
-                loc.into_sl(filename).to_owned(),
-                ParseProgramError::AssignmentToConstantError(es_id.name.as_str().to_owned()),
-            ));
-        }
+if const_vars.contains(es_id.name.as_str()) {
+     return Err(CompileMessage::new_error(
+          loc.into_sl(filename).to_owned(),
+          ParseProgramError::AssignmentToConstantError(es_id.name.as_str().to_owned()),
+     ));
+}
 ```
 
 
