@@ -1,35 +1,30 @@
 # System Testing
 
-Our system testing framework allows developers to develop on sourceror with confidence.
+Our system testing framework allows developers to develop on sourceror with confidence. It is built on avajs. 
 
-To start, run 
+To start, run\
 `yarn test` 
 
-To run just the tests that are affected based on files that were changed, 
+To run just the tests that are affected based on files that were changed\
 `yarn test-watch`
 
-### Why ava?
+### Why ava
 The first iteration of the testing framework was built on jest. However there were some issues faced with this implementation - including bugs and missing features in experimental support features. Ava aims to solve some the issues faced with jest in these discussions. Compared to other frameworks like mocha, ava is also highly opinionated, and runs tests concurrently. It's a pretty neat tool that we'd like to introduce to sourceror. 
 
 ### Test Environment
-We provide two kinds of testing facilities:
-1. NodeJS CLI: 
-- Tests are executed with the NodeJS CLI and 
+We provide two kinds of testing facilities. The format of test inputs and outputs are based on `compileAndRunTest`, and are similar across both environments. Hence, tests can simply be ported over from the js-slang test suite with minimal revisions, and reused across our tests.
 
-2. Execution of tests in browser environment with headless puppeteer
+1. Node CLI: 
+Tests are executed with the Node CLI and their output is checked against a set of assertions. We also provide a mocked browser environment (though, this may not be necessary anymore since we introduced browser testing).
+
+2. Browser Testing: 
+End to end Tests can be executed in a browser environment with the help of [puppeteer](https://github.com/puppeteer/puppeteer). Essentially, puppeteer launches a headless Chrome for the tests. We expose our execution function `compileAndRunTest` to the page, and evaluate it with actual parameters passed in (source code, source chapter). 
 
 ### Writing tests 
 Tests in both environments are executed with ava. For more details on the specifics, it might be helpful to checkout [ava's documentation](https://github.com/avajs/ava).
 
 ### Test Options
-Tests can be directly ported from the _js-slang_ test suite with minimal revision 
+Our tests are compatible with experimental WASM opts.
 
-
-### Continuous Integration 
-
-
-[ x ] Github workflow integration
-[ x ] Test Cases are directly taken from js-slang, but some of the error messages need to be changed accordingly
-[ x ] Testing with compileAndRun
-[ x ] Compatibility opts for experimental wasm
-[ x ] Parallel CI runs
+### Continuous Integration
+Test executions are directly integrated into our CI workflow. There is a github workflow setup that runs appropriate test commands whenever a new change is pushed to the repository. 
