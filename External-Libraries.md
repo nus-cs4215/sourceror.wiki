@@ -17,7 +17,7 @@ setObject(o: any): number {
 }
 ```
 
-When the function is called to obtain the object handle, simply need to pass in the array index to retrieve the object. 
+When the function is called again to obtain the object handle, we simply need to pass in the array index to retrieve the object. 
 
 ```
 getObject(index: number): any {
