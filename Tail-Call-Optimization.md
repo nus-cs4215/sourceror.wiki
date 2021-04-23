@@ -1,6 +1,6 @@
 # Tail Call Optimization
 
-### Why Proper Tail Calls? (PTC)
+### Why Proper Tail Calls (PTC)
 
 First, PTC reduces stack space. We can do this by reusing the stack space of the earlier frame instead of pushing another frame onto the call stack. This removes the problem of a stack overflow with deep recursive calls. 
 
@@ -74,6 +74,7 @@ backend_wasm::Options {
       wasm_tail_call: true,
 },
 ```
+and use the `--experimental-wasm-return-call` flag.
 
 Tests on tail calls have been done, but there might be bugs as not all test cases have been covered. We’ve constructed some tests based on programs whose recursion depth should normally cause a stack overflow, and transformed them into tail calls to confirm the results. You can either test this out with our ava test suite, or as a user on cadet-frontend. 
 
