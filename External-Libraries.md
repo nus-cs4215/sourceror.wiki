@@ -25,6 +25,6 @@ getObject(index: number): any {
 }
 ```
 
-Here is a list of functions which are to be supported by the RUNES library: 
-- 
+Here is a list of functions which are to be supported by the [RUNES](https://source-academy.github.io/source/RUNES/) library. 
+
 
