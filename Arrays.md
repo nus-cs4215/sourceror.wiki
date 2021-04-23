@@ -11,7 +11,7 @@ The following techniques were used for support and optimization
 ### Boxing
 As Source arrays are heterogeneously-typed in the sense that a single array is able to hold multiple variable types. In order to support this feature, arrays are treated like the equivalent Typescript `Array<Any>`. 
 
-TODO: image of memory allocation
+![Memory Layout](https://github.com/nus-cs4215/sourceror/blob/master/wiki_files/array_mem_layout.png)
 
 Each entry is prefixed with an `i32` tag which contains its type ID. This allows raw bytes in the linear memory to be interpreted as the correct type by `sourceror-driver`.
 
@@ -23,7 +23,7 @@ All elements are optionally widened to `i64` for easier implementation. `boolean
 ### String Pool
 The string pool is also used as another optimisation. String entries in arrays are de-duplicated and placed in a common string pool. Pointers are used to represent occurrences of strings; if an array has multiple similar string entries (`["abc", "abc", "abc"]`), it will be encoded to hold the same addresses. Scanning is done in `lib-frontend` for occurrences of strings. 
 
-TODO: picture of strings
+![String Pool](https://github.com/nus-cs4215/sourceror/blob/master/wiki_files/string_pool.png)
 
 This optimisation is possible because Source `string`s are immutable; operations such as concatenation create new copies of strings in memory, rather than modifying the existing string.
 
